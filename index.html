@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfólio UGC | Criadora de conteúdo para marcas</title>
-<meta name="description" content="Criadora de conteúdo UGC brasileira. Vídeos autênticos que vendem para marcas de beleza, casa, comida, moda e fitness.">
+<title>Gabriel Cardoso | Criador de conteúdo UGC</title>
+<meta name="description" content="Gabriel Cardoso, criador de conteúdo UGC em Caraguatatuba, SP. Vídeos autênticos que vendem para marcas de esporte, wellness, culinária, moda masculina, tecnologia e muito mais.">
 
 <!-- Fontes do Google: Fraunces (títulos) e Plus Jakarta Sans (textos) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,6 +166,7 @@
   .capa-numeros span { font-size: .85rem; color: var(--tinta-2); }
 
   .capa-foto { position: relative; }
+  .capa-foto .midia { object-position: center 30%; }
   .capa-foto .moldura { aspect-ratio: 4 / 5; border-radius: 200px 200px var(--raio) var(--raio); overflow: hidden; box-shadow: var(--sombra-forte); }
   .selo {
     position: absolute; left: -22px; bottom: 40px;
@@ -184,7 +185,7 @@
   /* Faixa de marcas */
   .faixa { border-block: 1px solid var(--linha); padding-block: 22px; overflow: hidden; background: var(--creme-2); }
   .faixa-titulo { text-align: center; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 14px; }
-  .faixa-trilho { display: flex; width: max-content; animation: deslizar 38s linear infinite; }
+  .faixa-trilho { display: flex; width: max-content; animation: deslizar var(--duracao, 38s) linear infinite; }
   .faixa:hover .faixa-trilho { animation-play-state: paused; }
   .faixa-lista { display: flex; align-items: center; gap: clamp(36px, 5vw, 64px); padding-right: clamp(36px, 5vw, 64px); list-style: none; margin: 0; padding-left: 0; }
   .faixa-lista li { font-family: var(--serifa); font-size: clamp(1.15rem, 2vw, 1.5rem); white-space: nowrap; color: var(--tinta); opacity: .75; }
@@ -201,7 +202,7 @@
     content: ""; position: absolute; inset: 24px -24px -24px 24px; border: 1px solid var(--azul); border-radius: var(--raio); z-index: -1;
   }
   .sobre-texto p { color: var(--tinta-2); margin-top: 18px; max-width: 56ch; }
-  .sobre-texto p:first-of-type { font-family: var(--serifa); font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--tinta); line-height: 1.45; margin-top: 28px; }
+  .sobre-texto [data-sobre-paragrafos] p:first-child { font-family: var(--serifa); font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--tinta); line-height: 1.45; margin-top: 28px; }
   .entregas { margin-top: 36px; padding: 28px; background: var(--papel); border-radius: var(--raio); box-shadow: var(--sombra); }
   .entregas h3 { font-size: 1.2rem; margin-bottom: 16px; }
   .entregas ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
@@ -242,15 +243,21 @@
   .filtro:hover { border-color: var(--tinta); }
   .filtro[aria-pressed="true"] { background: var(--tinta); color: var(--creme); border-color: var(--tinta); }
   .galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 24px); list-style: none; padding: 0; margin: 0; }
+  .filtro .qtd { opacity: .6; font-size: .8em; margin-left: 4px; }
   .trabalho { transition: opacity .4s ease, transform .4s ease; }
   .trabalho.saindo { opacity: 0; transform: scale(.97); }
   .trabalho[hidden] { display: none; }
-  .trabalho figure { margin: 0; }
-  .trabalho .moldura { aspect-ratio: 4 / 5; border-radius: var(--raio); overflow: hidden; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-  .trabalho:hover .moldura { transform: translateY(-4px); }
-  .trabalho figcaption { padding-top: 14px; }
-  .trabalho figcaption small { font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--azul); }
-  .trabalho figcaption strong { display: block; font-family: var(--serifa); font-weight: 400; font-size: 1.12rem; margin-top: 2px; }
+  .trabalho a { display: block; text-decoration: none; }
+  .trabalho .moldura { position: relative; aspect-ratio: 9 / 16; border-radius: var(--raio); overflow: hidden; background: var(--creme-2); box-shadow: var(--sombra); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; }
+  .trabalho a:hover .moldura, .trabalho a:focus-visible .moldura { transform: translateY(-4px); box-shadow: var(--sombra-forte); }
+  .mini-play { position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; background: rgba(251,248,245,.92); display: grid; place-items: center; transition: background .3s; }
+  .mini-play svg { width: 15px; height: 15px; margin-left: 2px; fill: var(--tinta); transition: fill .3s; }
+  .trabalho a:hover .mini-play { background: var(--azul); }
+  .trabalho a:hover .mini-play svg { fill: #fff; }
+  .trabalho .legenda { padding-top: 14px; }
+  .trabalho .legenda small { font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--azul); }
+  .trabalho .legenda strong { display: block; font-family: var(--serifa); font-weight: 400; font-size: 1.12rem; line-height: 1.3; margin-top: 2px; }
+  .trabalho .legenda span { display: block; font-size: .8rem; color: var(--tinta-2); margin-top: 6px; }
 
   /* =========================================================
      5. SERVIÇOS
@@ -284,6 +291,7 @@
   .resultado li { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding-bottom: 12px; border-bottom: 1px dashed var(--linha); font-size: .92rem; color: var(--tinta-2); }
   .resultado li:last-child { border: 0; padding-bottom: 0; }
   .resultado li strong { font-family: var(--serifa); font-weight: 500; font-size: 1.35rem; color: var(--azul); white-space: nowrap; }
+  .resultado p { color: var(--tinta-2); margin-top: 12px; font-size: .95rem; }
 
   .depoimentos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); }
   .depoimento { margin: 0; padding: 34px 30px; border: 1px solid var(--linha); border-radius: var(--raio); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; background: transparent; }
@@ -493,16 +501,21 @@
     <section class="secao" id="numeros" aria-labelledby="numeros-titulo">
       <div class="container">
         <div class="cabecalho-secao">
-          <p class="rotulo revelar">Números e depoimentos</p>
+          <p class="rotulo revelar" data-numeros-rotulo></p>
           <h2 class="titulo-secao revelar" id="numeros-titulo" data-numeros-titulo></h2>
         </div>
         <div class="contadores revelar" data-contadores></div>
 
-        <h3 class="subtitulo revelar">Resultados de <em>campanha</em></h3>
-        <div class="resultados" data-resultados></div>
+        <div data-bloco-resultados>
+          <h3 class="subtitulo revelar" data-resultados-titulo></h3>
+          <div class="resultados" data-resultados></div>
+        </div>
 
-        <h3 class="subtitulo revelar">O que as marcas <em>dizem</em></h3>
-        <div class="depoimentos" data-depoimentos></div>
+        <!-- Este bloco só aparece quando houver depoimentos na configuração -->
+        <div data-bloco-depoimentos hidden>
+          <h3 class="subtitulo revelar">O que as marcas <em>dizem</em></h3>
+          <div class="depoimentos" data-depoimentos></div>
+        </div>
       </div>
     </section>
 
@@ -555,205 +568,206 @@
    Todo o conteúdo do site fica aqui embaixo. Edite só os textos entre aspas.
    Você não precisa mexer no HTML nem no CSS.
 
-   COMO TROCAR OS BLOCOS EM GRADIENTE POR FOTOS REAIS:
-   Cada imagem tem três campos: "imagem", "gradiente" e "alt".
-   1. Coloque a foto na mesma pasta deste arquivo (exemplo: fotos/capa.jpg).
-   2. Escreva o caminho no campo "imagem". Exemplo: imagem: "fotos/capa.jpg"
+   COMO TROCAR UMA FOTO:
+   Cada imagem tem os campos "imagem", "gradiente" e "alt".
+   1. Coloque a foto na mesma pasta deste arquivo (exemplo: foto-capa.jpg).
+   2. Escreva o nome do arquivo no campo "imagem". Exemplo: imagem: "foto-capa.jpg"
    3. Escreva no "alt" uma descrição curta da foto (ajuda quem usa leitor de tela).
-   Enquanto "imagem" estiver vazio (""), o site mostra o gradiente no lugar.
-   Dica: dentro dos textos você pode usar <em>palavra</em> para deixar
-   uma palavra em itálico azul nos títulos.
+   Se "imagem" ficar vazio (""), o site mostra um bloco em gradiente no lugar.
+   Lembre de enviar as fotos para o GitHub junto com o index.html.
+
+   Dica: dentro dos títulos você pode usar <em>palavra</em> para deixar
+   uma palavra em itálico azul.
    ========================================================================== */
 
-// Paleta de gradientes usada nos blocos que simulam fotos (pode reaproveitar)
+// Gradientes usados quando não há foto (pode reaproveitar)
 const G = {
   azul:    "linear-gradient(160deg, #0049a4 0%, #3f7fd0 55%, #cfdcf0 100%)",
   laranja: "linear-gradient(200deg, #df7900 0%, #f0a650 50%, #f6dcc0 100%)",
   noite:   "linear-gradient(150deg, #14110d 0%, #1f3a66 60%, #0049a4 100%)",
-  areia:   "linear-gradient(170deg, #d9c8b4 0%, #ebe0d3 55%, #f7f2ec 100%)",
-  por:     "linear-gradient(170deg, #0049a4 0%, #7a5aa8 50%, #df7900 100%)",
-  terra:   "linear-gradient(140deg, #8a4a12 0%, #df7900 55%, #f3c58e 100%)",
-  ceu:     "linear-gradient(200deg, #9fbde6 0%, #e3e9f2 60%, #f3eee9 100%)",
-  tinta:   "linear-gradient(180deg, #2b261f 0%, #14110d 100%)"
+  por:     "linear-gradient(170deg, #0049a4 0%, #7a5aa8 50%, #df7900 100%)"
 };
 
 const CONFIG = {
 
   // EDITE AQUI: seus dados principais
   perfil: {
-    nome: "SEU NOME",
-    nomeCapa: "SEU <em>NOME</em>",            // nome grande da capa (a palavra dentro de <em> fica em itálico)
-    profissao: "Criadora de conteúdo UGC",
-    frase: "Eu transformo o seu produto em vídeos reais, com cara de recomendação de amiga, que prendem a atenção e fazem as pessoas comprarem.",
+    nome: "Gabriel Cardoso",
+    nomeCapa: "Gabriel <em>Cardoso</em>",      // nome grande da capa (a palavra dentro de <em> fica em itálico)
+    profissao: "Criador de conteúdo UGC · Caraguatatuba, SP",
+    frase: "Eu transformo o seu produto em vídeos reais, com cara de recomendação de amigo, que prendem a atenção e fazem as pessoas comprarem.",
     selo: "Agenda aberta para novas campanhas",
     assinatura: "conteúdo que vende"
   },
 
   // EDITE AQUI: os três números curtos da capa
   numerosCapa: [
-    { valor: "+180", rotulo: "vídeos entregues" },
-    { valor: "+45",  rotulo: "marcas atendidas" },
-    { valor: "+12M", rotulo: "views somadas" }
+    { valor: "+200", rotulo: "conteúdos entregues" },
+    { valor: "+50",  rotulo: "marcas atendidas" },
+    { valor: "2 anos", rotulo: "criando UGC" }
   ],
 
-  // EDITE AQUI: foto da capa (troque "imagem" pelo caminho da sua foto)
-  fotoCapa: { imagem: "", gradiente: G.por, alt: "Foto da criadora segurando um produto e sorrindo para a câmera" },
+  // EDITE AQUI: foto da capa
+  fotoCapa: { imagem: "foto-capa.jpg", gradiente: G.por, alt: "Gabriel Cardoso sorrindo, de camiseta vermelha e bermuda, em frente a uma casa" },
 
   // EDITE AQUI: marcas com quem você já trabalhou (aparecem na faixa que desliza)
   marcasTitulo: "Marcas que já confiaram no meu trabalho",
-  marcas: ["Flor de Lis Cosméticos", "Casa Ipê", "Sabor da Vila", "Lume Moda", "Vital Fit", "Terra Café", "Nuvem Pet", "Ateliê Bruma"],
+  marcas: [
+    "Perplexity", "Webmotors", "Coala", "OLX", "Shell Box", "Banco Inter", "Will Bank", "Ademicon",
+    "Rap10", "Brinox", "Rasco", "Pacer", "Kevland", "Microdose Life", "Tricologia Brasil", "Coza",
+    "Tabs Perfumes", "Minimal Club", "Haag", "Allbrave", "Emmer82", "TNC", "Hurden", "Eles",
+    "Féruz", "Ótica Foccini", "Da Terrinha", "Trisanti", "Fleischmann", "Dona Benta", "Shibata",
+    "AllNutri", "Confit", "Baduca Natação", "Vhiva", "Loovi", "Airlearn", "Trade.ai", "Hinoter",
+    "Grana Zen", "Conta pra Mim", "MaisMei", "Quita", "Move", "Vegano Shoes"
+  ],
 
   // EDITE AQUI: seção Sobre mim
   sobre: {
-    titulo: "Prazer, eu sou a pessoa que dá <em>voz</em> à sua marca",
+    titulo: "Prazer, eu sou quem dá <em>voz</em> à sua marca",
     paragrafos: [
-      "Crio conteúdo do jeito que as pessoas consomem: natural, próximo e verdadeiro. Nada de propaganda engessada.",
-      "Gravo tudo em casa ou em locações reais, com luz bem cuidada, áudio limpo e roteiro pensado para os primeiros três segundos. Antes de ligar a câmera, estudo o seu produto, o seu público e o que já funcionou nos seus anúncios.",
-      "O resultado são vídeos que parecem orgânicos no feed, mas que foram planejados para gerar clique, salvamento e venda."
+      "Tenho 29 anos, sou baiano, moro no litoral de São Paulo e sou pai de gêmeos. Crio conteúdo UGC há 2 anos, usando a minha rotina real como palco para os produtos.",
+      "Trabalho com marketing digital desde 2019, como gestor de tráfego e lançador de infoprodutos. Por isso, cada vídeo já nasce pensando em anúncio: gancho forte nos primeiros segundos, mensagem clara e chamada para ação.",
+      "Gravo em casa ou em locações externas, conforme a proposta, com celular, iluminação e microfone. Meu estilo une culinária, esporte e bem-estar, sempre com produto em uso de verdade. Se a marca é de verdade, o conteúdo também tem que ser."
     ],
-    foto: { imagem: "", gradiente: G.terra, alt: "Retrato da criadora em seu estúdio de gravação em casa" },
+    foto: { imagem: "foto-sobre.jpg", gradiente: G.laranja, alt: "Retrato de Gabriel Cardoso sorrindo, de braços cruzados, com camiseta verde" },
     entregasTitulo: "O que vai junto com cada vídeo",
     entregas: [
       "Roteiro aprovado antes da gravação",
-      "Três ganchos diferentes para testar",
+      "Ganchos extras para testar",
       "Legendas e textos na tela",
-      "Arquivo em alta qualidade sem marca d'água",
-      "Uma rodada de ajustes inclusa",
-      "Direito de uso para anúncios"
+      "Direito de uso para anúncios",
+      "Ajustes inclusos",
+      "Fotos do produto em uso"
     ]
   },
 
   // EDITE AQUI: seus três melhores conteúdos
-  // "link" é o endereço do vídeo (Instagram, TikTok, YouTube ou Google Drive).
-  // "capa" é a imagem vertical 9:16 do vídeo: troque o campo "imagem" pelo caminho da foto.
-  destaquesTitulo: "Três vídeos que <em>bombaram</em>",
-  destaquesIntro: "Uma amostra do que acontece quando o roteiro certo encontra a pessoa certa para contar a história.",
+  // "link" é o endereço do vídeo. "capa" é a imagem vertical 9:16 (arquivo na pasta do site).
+  destaquesTitulo: "Três vídeos que <em>performaram</em>",
+  destaquesIntro: "Conteúdos UGC publicados em collab com as marcas, mostrando o produto em uso real.",
   destaques: [
     {
-      link: "#",                                    // EDITE AQUI: link do vídeo 1
-      capa: { imagem: "", gradiente: G.laranja, alt: "Capa do vídeo de rotina de skincare noturna" },
-      tag: "Beleza",
-      numero: "+2,4M",
-      rotuloNumero: "views no reels",
-      titulo: "Rotina de skincare em 30 segundos",
-      contexto: "Flor de Lis Cosméticos · campanha de lançamento"
-    },
-    {
-      link: "#",                                    // EDITE AQUI: link do vídeo 2
-      capa: { imagem: "", gradiente: G.azul, alt: "Capa do vídeo de organização da cozinha" },
+      link: "https://www.instagram.com/reel/DNI23f4up-a/",          // EDITE AQUI: link do vídeo 1
+      capa: { imagem: "capa-coza.jpg", gradiente: G.azul, alt: "Capa do vídeo da Coza com o conjunto sobre a pia" },
       tag: "Casa",
-      numero: "4,1x",
-      rotuloNumero: "retorno sobre o investimento",
-      titulo: "Organizei minha cozinha inteira",
-      contexto: "Casa Ipê · anúncio pago no Instagram"
+      numero: "244 mil",
+      rotuloNumero: "views no reels",
+      titulo: "Casa organizada com a Coza",
+      contexto: "Coza · collab no Instagram"
     },
     {
-      link: "#",                                    // EDITE AQUI: link do vídeo 3
-      capa: { imagem: "", gradiente: G.noite, alt: "Capa do vídeo de receita rápida de café da manhã" },
-      tag: "Comida",
-      numero: "+38 mil",
-      rotuloNumero: "salvamentos",
-      titulo: "Café da manhã pronto em 5 minutos",
-      contexto: "Sabor da Vila · publicação no meu perfil"
+      link: "https://www.instagram.com/reel/DOLk64PDWUh/",          // EDITE AQUI: link do vídeo 2
+      capa: { imagem: "capa-pacer.jpg", gradiente: G.laranja, alt: "Capa do vídeo da Pacer sobre roupa de corrida" },
+      tag: "Esporte",
+      numero: "61,3 mil",
+      rotuloNumero: "views no reels",
+      titulo: "Você corre com a roupa certa?",
+      contexto: "Pacer · collab no Instagram"
+    },
+    {
+      link: "https://www.instagram.com/loja.tabsperfumes/reel/DRNO17eEeLi/", // EDITE AQUI: link do vídeo 3
+      capa: { imagem: "capa-tabs.jpg", gradiente: G.noite, alt: "Capa do vídeo da Tabs Perfumes sobre decants de perfumes importados" },
+      tag: "Perfumaria",
+      numero: "7.860",
+      rotuloNumero: "views no reels",
+      titulo: "Perfume importado sem pagar caro",
+      contexto: "Tabs Perfumes · collab no Instagram"
     }
   ],
 
-  // EDITE AQUI: nichos (botões de filtro) e trabalhos da galeria
-  // O "nicho" de cada trabalho precisa ser escrito igual a um dos nomes da lista "nichos".
+  // EDITE AQUI: nichos (botões de filtro)
   trabalhosTitulo: "Um portfólio para cada <em>tipo</em> de marca",
-  trabalhosIntro: "Clique em um nicho para ver os trabalhos daquela categoria.",
-  nichos: ["Beleza", "Casa", "Comida", "Moda", "Fitness"],
+  trabalhosIntro: "Escolha um nicho para ver os vídeos daquela categoria. Clique em qualquer vídeo para assistir.",
+  nichos: [
+    "Esporte e wellness", "Saúde e bem-estar", "Moda masculina", "Experiências", "Culinária",
+    "Tecnologia", "Beleza e autocuidado", "Automotivo", "Achadinhos"
+  ],
+
+  // EDITE AQUI: seus vídeos do YouTube
+  // "youtube" é o código do vídeo: o que vem depois de "shorts/" no link.
+  //   Exemplo: youtube.com/shorts/dGPypfjNCBM  ->  youtube: "dGPypfjNCBM"
+  // A capa é puxada do YouTube automaticamente.
+  // "nichos" pode ter um ou vários nichos (escritos igual à lista acima).
+  //   O vídeo aparece em todos os filtros que estiverem na lista dele.
   trabalhos: [
-    { nicho: "Beleza",  titulo: "Sérum facial antes e depois",   foto: { imagem: "", gradiente: G.laranja, alt: "Criadora aplicando sérum no rosto" } },
-    { nicho: "Casa",    titulo: "Jogo de cama em tons neutros",  foto: { imagem: "", gradiente: G.areia,   alt: "Cama arrumada com roupa de cama clara" } },
-    { nicho: "Comida",  titulo: "Granola artesanal no café",     foto: { imagem: "", gradiente: G.terra,   alt: "Tigela de iogurte com granola e frutas" } },
-    { nicho: "Moda",    titulo: "Três looks com uma peça",       foto: { imagem: "", gradiente: G.por,     alt: "Criadora mostrando um look completo no espelho" } },
-    { nicho: "Fitness", titulo: "Treino em casa com elástico",   foto: { imagem: "", gradiente: G.azul,    alt: "Criadora treinando com faixa elástica na sala" } },
-    { nicho: "Beleza",  titulo: "Maquiagem pronta em 5 minutos", foto: { imagem: "", gradiente: G.ceu,     alt: "Produtos de maquiagem sobre uma bancada" } },
-    { nicho: "Casa",    titulo: "Aromatizador para a sala",      foto: { imagem: "", gradiente: G.noite,   alt: "Difusor de aromas em uma estante" } },
-    { nicho: "Moda",    titulo: "Bolsa que combina com tudo",    foto: { imagem: "", gradiente: G.tinta,   alt: "Bolsa de couro apoiada em uma cadeira" } },
-    { nicho: "Comida",  titulo: "Café especial passado na hora", foto: { imagem: "", gradiente: G.areia,   alt: "Xícara de café sendo servida" } },
-    { nicho: "Fitness", titulo: "Garrafa térmica na academia",   foto: { imagem: "", gradiente: G.laranja, alt: "Garrafa térmica ao lado de halteres" } },
-    { nicho: "Beleza",  titulo: "Unboxing de kit de cabelo",     foto: { imagem: "", gradiente: G.por,     alt: "Caixa aberta com produtos de cabelo" } },
-    { nicho: "Casa",    titulo: "Utensílios para cozinha",       foto: { imagem: "", gradiente: G.ceu,     alt: "Utensílios de cozinha organizados em uma gaveta" } }
+    { marca: "Baduca Natação",    titulo: "Aula de natação com professor",  youtube: "dGPypfjNCBM", nichos: ["Esporte e wellness", "Experiências"] },
+    { marca: "Kevland",           titulo: "Cueca para treino",              youtube: "xBr6V0CjE-Q", nichos: ["Moda masculina", "Esporte e wellness"] },
+    { marca: "Kevland",           titulo: "Cueca para o dia a dia e treino", youtube: "InZgW7FX4x0", nichos: ["Moda masculina", "Esporte e wellness"] },
+    { marca: "Pacer",             titulo: "Roupa de corrida",               youtube: "Rpkn9cRZt-U", nichos: ["Moda masculina", "Esporte e wellness"] },
+    { marca: "Pacer",             titulo: "Look completo para correr",      youtube: "F2XzYBlR3no", nichos: ["Moda masculina", "Esporte e wellness"] },
+    { marca: "Microdose Life",    titulo: "Cogumelo Cordyceps",             youtube: "9xvxPgVkfPM", nichos: ["Saúde e bem-estar", "Esporte e wellness"] },
+    { marca: "Microdose Life",    titulo: "Cogumelo Juba de Leão",          youtube: "vvy0ZBWMAXM", nichos: ["Saúde e bem-estar", "Esporte e wellness"] },
+    { marca: "Microdose Life",    titulo: "Cogumelo Reishi",                youtube: "BEfsWlU4TvE", nichos: ["Saúde e bem-estar", "Esporte e wellness"] },
+    { marca: "Rasco",             titulo: "Pizza caseira",                  youtube: "zHRZkpCEhBw", nichos: ["Culinária"] },
+    { marca: "Rasco",             titulo: "Receita de frango",              youtube: "XJ1BWWTj4yY", nichos: ["Culinária"] },
+    { marca: "Rap10",             titulo: "Rap10 Fit na cozinha",           youtube: "ihM_CBxbRJo", nichos: ["Culinária"] },
+    { marca: "Rap10",             titulo: "Receita com Rap10 Fibras",       youtube: "tFp2kcK6eMs", nichos: ["Culinária"] },
+    { marca: "Brinox",            titulo: "Receita com utensílios Brinox",  youtube: "1NV4XL2YWfQ", nichos: ["Culinária"] },
+    { marca: "Brinox",            titulo: "Cozinhando com Brinox",          youtube: "0Be9Y4axyGk", nichos: ["Culinária"] },
+    { marca: "Perplexity",        titulo: "Inteligência artificial no dia a dia", youtube: "yyYT7LMGm1g", nichos: ["Tecnologia"] },
+    { marca: "Perplexity",        titulo: "Pesquisa rápida com IA",         youtube: "_TzyZLTHfhA", nichos: ["Tecnologia"] },
+    { marca: "Perplexity",        titulo: "IA que facilita a rotina",       youtube: "hiq-xx_Q4dw", nichos: ["Tecnologia"] },
+    { marca: "Tricologia Brasil", titulo: "Tratamento para calvície",       youtube: "yVqvGkH5x94", nichos: ["Beleza e autocuidado"] },
+    { marca: "Tricologia Brasil", titulo: "Cuidado com o cabelo",           youtube: "QfHTywERasQ", nichos: ["Beleza e autocuidado"] },
+    { marca: "Coala + Webmotors", titulo: "Cuidados com o carro",           youtube: "Ab4KBpieKLg", nichos: ["Automotivo"] },
+    { marca: "Grupo de achadinhos", titulo: "Grupo de promoções",           youtube: "bGW3itaD6T4", nichos: ["Achadinhos"] },
+    { marca: "Grupo de achadinhos", titulo: "Achadinhos de dry fit",        youtube: "dLTknadl9G8", nichos: ["Achadinhos"] },
+    { marca: "Grupo de achadinhos", titulo: "Achadinhos para o carro",      youtube: "ABqL5Mz2ago", nichos: ["Achadinhos", "Automotivo"] }
   ],
 
   // EDITE AQUI: seus serviços
   servicosTitulo: "Como eu te <em>ajudo</em> a vender mais",
   servicosIntro: "Escolha um formato avulso ou monte um pacote sob medida para a sua marca.",
   servicos: [
-    { titulo: "Vídeo UGC",             descricao: "Vídeos verticais de 15 a 60 segundos, com roteiro, gancho forte e chamada para ação, prontos para anúncio ou orgânico." },
-    { titulo: "Corte para anúncio",    descricao: "Versões do mesmo vídeo com ganchos e durações diferentes para você testar e descobrir o que converte mais." },
-    { titulo: "Fotos de produto",      descricao: "Fotos em contexto real de uso, com luz natural e estética alinhada à identidade visual da sua marca." },
-    { titulo: "Unboxing",              descricao: "A experiência de abrir o seu produto pela primeira vez, mostrando embalagem, detalhes e primeira impressão." },
-    { titulo: "Publicação no perfil",  descricao: "O conteúdo vai ao ar no meu perfil, com legenda estratégica e interação com a audiência nos comentários." },
-    { titulo: "Pacote mensal",         descricao: "Entregas recorrentes com planejamento de pauta, desconto especial e prioridade na agenda de gravação." }
+    { titulo: "Vídeo UGC",            descricao: "Vídeos verticais com roteiro, gancho forte e chamada para ação, prontos para anúncio ou para as redes da marca." },
+    { titulo: "Corte para anúncio",   descricao: "Versões do mesmo vídeo com ganchos e durações diferentes para você testar no tráfego pago e descobrir o que converte mais." },
+    { titulo: "Fotos de produto",     descricao: "Fotos do produto em uso real, com boa luz e estética alinhada à identidade visual da sua marca." },
+    { titulo: "Unboxing",             descricao: "A experiência de abrir o seu produto pela primeira vez, mostrando embalagem, detalhes e primeira impressão." },
+    { titulo: "Collab no perfil",     descricao: "O conteúdo vai ao ar em collab entre o meu perfil e o da marca, somando as duas audiências." },
+    { titulo: "Pacote mensal",        descricao: "Entregas recorrentes com planejamento de pauta, condição especial e prioridade na agenda de gravação." }
   ],
 
   // EDITE AQUI: números de destaque (contadores com animação)
   // "valor" é o número final; "casas" é quantas casas depois da vírgula; "prefixo" e "sufixo" aparecem antes e depois.
+  numerosRotulo: "Números e parcerias",
   numerosTitulo: "Resultados que falam <em>por mim</em>",
   contadores: [
-    { valor: 4.9, casas: 1, prefixo: "",  sufixo: "/5", rotulo: "nota média dada pelas marcas" },
-    { valor: 87,  casas: 0, prefixo: "",  sufixo: "%",  rotulo: "das marcas me recontratam" },
-    { valor: 5,   casas: 0, prefixo: "",  sufixo: " dias", rotulo: "prazo médio de entrega" },
-    { valor: 3.2, casas: 1, prefixo: "",  sufixo: "M",  rotulo: "de alcance no maior vídeo" }
+    { valor: 244, casas: 0, prefixo: "",  sufixo: " mil",   rotulo: "views no UGC de maior alcance" },
+    { valor: 4,   casas: 0, prefixo: "",  sufixo: " dias",  rotulo: "prazo médio de entrega após receber o produto" },
+    { valor: 6,   casas: 0, prefixo: "+", sufixo: " meses", rotulo: "de parceria contínua com algumas marcas" },
+    { valor: 7,   casas: 0, prefixo: "",  sufixo: " anos",  rotulo: "de experiência em marketing digital" }
   ],
 
-  // EDITE AQUI: resultados de campanhas
+  // EDITE AQUI: cards abaixo dos números
+  // Cada card pode ter "texto" (um parágrafo) e/ou "metricas" (lista de resultados de campanha).
+  //   Exemplo de métrica: { nome: "Vendas no período", valor: "+62%" }
+  resultadosTitulo: "Marcas que <em>voltam</em>",
   resultados: [
-    {
-      marca: "Flor de Lis Cosméticos",
-      campanha: "Lançamento de sérum",
-      metricas: [
-        { nome: "Retorno sobre o anúncio", valor: "3,8x" },
-        { nome: "Taxa de clique", valor: "2,9%" },
-        { nome: "Custo por venda", valor: "41% menor" }
-      ]
-    },
-    {
-      marca: "Casa Ipê",
-      campanha: "Coleção de inverno",
-      metricas: [
-        { nome: "Vendas no período", valor: "+62%" },
-        { nome: "Retenção do vídeo", valor: "71%" },
-        { nome: "Salvamentos", valor: "+9 mil" }
-      ]
-    },
-    {
-      marca: "Vital Fit",
-      campanha: "Desafio de 21 dias",
-      metricas: [
-        { nome: "Inscrições", valor: "+4.300" },
-        { nome: "Custo por cadastro", valor: "R$ 1,90" },
-        { nome: "Comentários", valor: "+1.200" }
-      ]
-    }
+    { rotulo: "Embaixador", titulo: "Rosto da marca", texto: "Algumas marcas me escolheram como embaixador, com presença constante nos conteúdos e nas campanhas." },
+    { rotulo: "Recorrência", titulo: "Parcerias de longo prazo", texto: "Tenho parcerias que já passam de 6 meses, com entregas todos os meses." },
+    { rotulo: "Por campanha", titulo: "Primeira escolha", texto: "Outras marcas me chamam sempre que abrem uma nova campanha, porque já sabem o resultado que vem." }
   ],
 
   // EDITE AQUI: depoimentos de clientes
-  depoimentos: [
-    { texto: "Os vídeos viraram nossos anúncios campeões. Foi a primeira vez que um conteúdo de criadora superou o vídeo feito pela agência.", nome: "Mariana Costa", empresa: "Flor de Lis Cosméticos", cor: "#0049a4" },
-    { texto: "Entrega no prazo, roteiro impecável e uma naturalidade rara. Parece que ela usa o produto há anos.", nome: "Rafael Nunes", empresa: "Casa Ipê", cor: "#b35f00" },
-    { texto: "Já estamos no quarto mês de pacote mensal. Comunicação fácil, ideias novas a cada pauta e resultado consistente.", nome: "Juliana Prado", empresa: "Vital Fit", cor: "#14110d" }
-  ],
+  // Enquanto a lista estiver vazia, o bloco de depoimentos fica escondido.
+  // Exemplo: { texto: "Fala da marca.", nome: "Nome da pessoa", empresa: "Empresa", cor: "#0049a4" }
+  depoimentos: [],
 
   // EDITE AQUI: contato e redes sociais
   contato: {
-    titulo: "Vamos criar algo que <em>vende</em>?",
-    intro: "Me conte sobre a sua marca e o seu produto. Eu respondo em até 24 horas com uma proposta personalizada.",
-    email: "seuemail@email.com",
-    whatsapp: "(00) 00000-0000",
-    instagram: "@seuusuario",
-    mensagemWhatsapp: "Olá! Vi o seu portfólio e quero conversar sobre uma parceria."
+    titulo: "Bora criar algo que <em>vende</em>?",
+    intro: "Me conte sobre a sua marca e o seu produto. Eu respondo rápido com uma proposta personalizada.",
+    email: "ugcgabrielcardoso@gmail.com",
+    whatsapp: "(11) 97631-1538",
+    instagram: "@gab.cardos",
+    mensagemWhatsapp: "Olá, Gabriel! Vi o seu portfólio e quero conversar sobre uma parceria."
   },
 
   // EDITE AQUI: redes sociais do rodapé (coloque o link completo de cada uma)
   redes: [
-    { nome: "Instagram", link: "https://instagram.com/seuusuario" },
-    { nome: "TikTok",    link: "https://tiktok.com/@seuusuario" },
-    { nome: "YouTube",   link: "https://youtube.com/@seuusuario" },
-    { nome: "LinkedIn",  link: "https://linkedin.com/in/seuusuario" }
+    { nome: "Instagram", link: "https://instagram.com/gab.cardos" },
+    { nome: "WhatsApp",  link: "https://wa.me/5511976311538" },
+    { nome: "E-mail",    link: "mailto:ugcgabrielcardoso@gmail.com" }
   ]
 };
 
@@ -771,6 +785,7 @@ function midia(m) {
 }
 const soNumeros = t => t.replace(/\D/g, "");
 const usuario = t => t.replace("@", "");
+const iconePlay = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 
 // Capa
 $("[data-logo]").innerHTML = `${C.perfil.nome}<span>.</span>`;
@@ -779,13 +794,15 @@ $("[data-nome]").innerHTML = C.perfil.nomeCapa;
 $("[data-frase]").textContent = C.perfil.frase;
 $("[data-selo]").textContent = C.perfil.selo;
 $("[data-assinatura]").textContent = C.perfil.assinatura;
-$("[data-capa-foto]").innerHTML = midia(C.fotoCapa);
+$("[data-capa-foto]").innerHTML = midia(C.fotoCapa).replace(' loading="lazy"', "");
 $("[data-capa-numeros]").innerHTML = C.numerosCapa.map(n => `<div><dt class="sr-only">${n.rotulo}</dt><dd style="margin:0"><strong>${n.valor}</strong><span>${n.rotulo}</span></dd></div>`).join("");
 
 // Faixa de marcas (a lista se repete para o movimento ficar contínuo)
 $("[data-faixa-titulo]").textContent = C.marcasTitulo;
 const listaMarcas = C.marcas.map(m => `<li>${m}</li>`).join("");
-$("[data-faixa]").innerHTML = `<ul class="faixa-lista">${listaMarcas}</ul><ul class="faixa-lista" aria-hidden="true">${listaMarcas}</ul>`;
+const faixa = $("[data-faixa]");
+faixa.style.setProperty("--duracao", Math.max(30, C.marcas.length * 3.2) + "s");
+faixa.innerHTML = `<ul class="faixa-lista">${listaMarcas}</ul><ul class="faixa-lista" aria-hidden="true">${listaMarcas}</ul>`;
 
 // Sobre
 $("[data-sobre-titulo]").innerHTML = C.sobre.titulo;
@@ -802,30 +819,39 @@ $("[data-destaques]").innerHTML = C.destaques.map((d, i) => `
     <div class="video-capa">
       ${midia(d.capa)}
       <span class="video-tag">${d.tag}</span>
-      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+      <span class="play" aria-hidden="true">${iconePlay}</span>
     </div>
     <div class="video-info">
       <p class="video-numero">${d.numero}</p>
       <span class="video-rotulo">${d.rotuloNumero}</span>
       <h3 class="video-titulo">${d.titulo}</h3>
       <p class="video-contexto">${d.contexto}</p>
-      <span class="sr-only">Assistir ao vídeo</span>
+      <span class="sr-only">Assistir ao vídeo (abre em nova aba)</span>
     </div>
   </a>`).join("");
 
-// Trabalhos com filtro
+// Trabalhos com filtro (um vídeo pode estar em vários nichos)
 $("[data-trabalhos-titulo]").innerHTML = C.trabalhosTitulo;
 $("[data-trabalhos-intro]").textContent = C.trabalhosIntro;
 const filtros = $("[data-filtros]");
-filtros.innerHTML = ["Todos", ...C.nichos].map((n, i) =>
-  `<button type="button" class="filtro" data-nicho="${n}" aria-pressed="${i === 0}">${n}</button>`).join("");
+const contagem = n => n === "Todos" ? C.trabalhos.length : C.trabalhos.filter(t => t.nichos.includes(n)).length;
+filtros.innerHTML = ["Todos", ...C.nichos].filter(n => contagem(n) > 0).map((n, i) =>
+  `<button type="button" class="filtro" data-nicho="${n}" aria-pressed="${i === 0}">${n}<span class="qtd" aria-hidden="true">${contagem(n)}</span></button>`).join("");
 const galeria = $("[data-galeria]");
 galeria.innerHTML = C.trabalhos.map((t, i) => `
-  <li class="trabalho revelar" data-nicho="${t.nicho}" style="--atraso:${(i % 4) * .08}s">
-    <figure>
-      <div class="moldura">${midia(t.foto)}</div>
-      <figcaption><small>${t.nicho}</small><strong>${t.titulo}</strong></figcaption>
-    </figure>
+  <li class="trabalho revelar" data-nichos="${t.nichos.join("|")}" style="--atraso:${(i % 4) * .08}s">
+    <a href="https://youtube.com/shorts/${t.youtube}" target="_blank" rel="noopener">
+      <div class="moldura">
+        <img class="midia" src="https://i.ytimg.com/vi/${t.youtube}/oar2.jpg" alt="Capa do vídeo ${t.titulo}, para ${t.marca}" loading="lazy">
+        <span class="mini-play" aria-hidden="true">${iconePlay}</span>
+      </div>
+      <div class="legenda">
+        <small>${t.marca}</small>
+        <strong>${t.titulo}</strong>
+        <span>${t.nichos.join(" · ")}</span>
+        <span class="sr-only">Assistir no YouTube (abre em nova aba)</span>
+      </div>
+    </a>
   </li>`).join("");
 filtros.addEventListener("click", e => {
   const botao = e.target.closest(".filtro");
@@ -833,7 +859,7 @@ filtros.addEventListener("click", e => {
   const nicho = botao.dataset.nicho;
   filtros.querySelectorAll(".filtro").forEach(b => b.setAttribute("aria-pressed", b === botao));
   galeria.querySelectorAll(".trabalho").forEach(item => {
-    const mostrar = nicho === "Todos" || item.dataset.nicho === nicho;
+    const mostrar = nicho === "Todos" || item.dataset.nichos.split("|").includes(nicho);
     if (mostrar) {
       item.hidden = false;
       item.classList.add("visivel", "saindo");
@@ -854,7 +880,8 @@ $("[data-servicos]").innerHTML = C.servicos.map((s, i) => `
     <p>${s.descricao}</p>
   </article>`).join("");
 
-// Números, resultados e depoimentos
+// Números, parcerias e depoimentos
+$("[data-numeros-rotulo]").textContent = C.numerosRotulo;
 $("[data-numeros-titulo]").innerHTML = C.numerosTitulo;
 const formatar = (v, casas) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
 $("[data-contadores]").innerHTML = C.contadores.map((c, i) => `
@@ -865,22 +892,31 @@ $("[data-contadores]").innerHTML = C.contadores.map((c, i) => `
     <p>${c.rotulo}</p>
   </div>`).join("");
 
-$("[data-resultados]").innerHTML = C.resultados.map((r, i) => `
-  <article class="resultado revelar" style="--atraso:${i * .1}s">
-    <small>${r.marca}</small>
-    <h3>${r.campanha}</h3>
-    <ul>${r.metricas.map(m => `<li><span>${m.nome}</span><strong>${m.valor}</strong></li>`).join("")}</ul>
-  </article>`).join("");
+if (C.resultados.length) {
+  $("[data-resultados-titulo]").innerHTML = C.resultadosTitulo;
+  $("[data-resultados]").innerHTML = C.resultados.map((r, i) => `
+    <article class="resultado revelar" style="--atraso:${i * .1}s">
+      <small>${r.rotulo}</small>
+      <h3>${r.titulo}</h3>
+      ${r.texto ? `<p>${r.texto}</p>` : ""}
+      ${r.metricas ? `<ul>${r.metricas.map(m => `<li><span>${m.nome}</span><strong>${m.valor}</strong></li>`).join("")}</ul>` : ""}
+    </article>`).join("");
+} else {
+  $("[data-bloco-resultados]").hidden = true;
+}
 
-const iniciais = n => n.split(" ").map(p => p[0]).slice(0, 2).join("");
-$("[data-depoimentos]").innerHTML = C.depoimentos.map((d, i) => `
-  <figure class="depoimento revelar" style="--atraso:${i * .1}s">
-    <blockquote><p>${d.texto}</p></blockquote>
-    <figcaption>
-      <span class="avatar" style="background:${d.cor}" aria-hidden="true">${iniciais(d.nome)}</span>
-      <span><strong>${d.nome}</strong><span>${d.empresa}</span></span>
-    </figcaption>
-  </figure>`).join("");
+if (C.depoimentos.length) {
+  $("[data-bloco-depoimentos]").hidden = false;
+  const iniciais = n => n.split(" ").map(p => p[0]).slice(0, 2).join("");
+  $("[data-depoimentos]").innerHTML = C.depoimentos.map((d, i) => `
+    <figure class="depoimento revelar" style="--atraso:${i * .1}s">
+      <blockquote><p>${d.texto}</p></blockquote>
+      <figcaption>
+        <span class="avatar" style="background:${d.cor}" aria-hidden="true">${iniciais(d.nome)}</span>
+        <span><strong>${d.nome}</strong><span>${d.empresa}</span></span>
+      </figcaption>
+    </figure>`).join("");
+}
 
 // Contato
 const ct = C.contato;
@@ -919,14 +955,14 @@ $("#formulario").addEventListener("submit", e => {
   const corpo = `Nome: ${nome}\nE-mail: ${email}\n\n${msg}`;
   window.location.href = `mailto:${ct.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
   aviso.className = "form-aviso ok";
-  aviso.textContent = `Obrigada, ${nome}! Seu aplicativo de e-mail foi aberto com a mensagem pronta. É só clicar em enviar.`;
+  aviso.textContent = `Obrigado, ${nome}! Seu aplicativo de e-mail foi aberto com a mensagem pronta. É só clicar em enviar.`;
   f.reset();
 });
 
 // Rodapé
 $("[data-rodape-nome]").innerHTML = C.perfil.nomeCapa;
 $("[data-rodape-copy]").textContent = C.perfil.nome;
-$("[data-rodape-redes]").innerHTML = C.redes.map(r => `<li><a href="${r.link}" target="_blank" rel="noopener">${r.nome}</a></li>`).join("");
+$("[data-rodape-redes]").innerHTML = C.redes.map(r => `<li><a href="${r.link}" ${r.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${r.nome}</a></li>`).join("");
 $("#ano").textContent = new Date().getFullYear();
 
 // Menu fixo: fundo ao rolar
