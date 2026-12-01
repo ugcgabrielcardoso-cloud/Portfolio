@@ -830,6 +830,24 @@ const CONFIG = {
    DAQUI PARA BAIXO É O FUNCIONAMENTO DO SITE (não precisa editar)
    ========================================================================== */
 document.documentElement.classList.add("js");
+
+// Sempre abrir o site no início da página
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";   // o navegador não volta para onde parou
+if (location.hash) history.replaceState(null, "", location.pathname + location.search); // tira o "#secao" do endereço
+window.scrollTo(0, 0);
+window.addEventListener("load", () => window.scrollTo(0, 0));
+window.addEventListener("pageshow", e => { if (e.persisted) window.scrollTo(0, 0); });
+
+// Links do menu rolam até a seção sem colocar "#" no endereço (assim, quem copiar o link abre no início)
+document.addEventListener("click", e => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link || link.getAttribute("href").length < 2) return;
+  const alvo = document.querySelector(link.getAttribute("href"));
+  if (!alvo) return;
+  e.preventDefault();
+  const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  alvo.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
+});
 const $ = (s, el = document) => el.querySelector(s);
 const C = CONFIG;
 
