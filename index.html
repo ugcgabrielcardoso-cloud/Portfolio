@@ -330,6 +330,7 @@
   .campo textarea { min-height: 130px; resize: vertical; }
   .campo input:focus, .campo textarea:focus { outline: none; border-color: var(--floresta); box-shadow: 0 0 0 4px rgba(18,53,31,.15); }
   .formulario .btn { width: 100%; margin-top: 4px; }
+  .formulario .btn:disabled { opacity: .7; cursor: wait; transform: none; }
   .form-aviso { margin-top: 14px; font-size: .92rem; min-height: 1.4em; font-weight: 600; }
   .form-aviso.ok { color: #1f6b35; }
   .form-aviso.erro { color: #a3261b; }
@@ -371,24 +372,79 @@
     .contador:nth-child(-n+2) { border-bottom: 1px solid rgba(247,240,224,.16); }
     .resultados, .depoimentos { grid-template-columns: 1fr 1fr; }
   }
+  /* ===== CELULAR E TABLET: layout compacto, para ver mais coisas por tela ===== */
   @media (max-width: 860px) {
-    .capa-grid, .sobre-grid, .contato-grid { grid-template-columns: 1fr; }
-    .capa-foto { max-width: 420px; width: calc(100% - 14px); margin-inline: auto; }
-    .sobre-foto { max-width: 420px; width: calc(100% - 14px); }
-    .destaques-grid { grid-template-columns: 1fr; max-width: 360px; margin-inline: auto; gap: 40px; }
-    .galeria { grid-template-columns: repeat(2, 1fr); }
+    :root { --secao: 44px; }
+    .cabecalho-secao { margin-bottom: 20px; }
+    .contato-grid { grid-template-columns: 1fr; gap: 28px; }
+
+    /* Capa: foto menor, com os números ao lado */
+    .capa { padding-top: 92px; padding-bottom: 28px; }
+    .capa-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "rot rot" "nome nome" "frase frase" "foto nums" "bot bot"; gap: 0 18px; align-items: start; }
+    .capa-grid > div:first-child { display: contents; }
+    .capa .rotulo { grid-area: rot; justify-self: start; font-size: .64rem; }
+    .capa-nome { grid-area: nome; font-size: clamp(2.5rem, 11vw, 4rem); }
+    .capa-frase { grid-area: frase; margin-top: 12px; font-size: 1rem; }
+    .capa-foto { grid-area: foto; margin-top: 20px; }
+    .capa-foto .moldura { box-shadow: 7px 7px 0 var(--creme-2); }
+    .capa-numeros { grid-area: nums; align-self: center; flex-direction: column; gap: 14px; margin-top: 20px; padding-top: 0; border-top: 0; }
+    .capa-numeros strong { font-size: 1.7rem; }
+    .capa-botoes { grid-area: bot; margin-top: 22px; }
+
+    /* Sobre: foto pequena ao lado do título */
+    .sobre-grid { grid-template-columns: 108px 1fr; grid-template-areas: "foto rot" "foto titulo" "texto texto" "ent ent"; gap: 0 16px; align-items: start; }
+    .sobre-grid > .sobre-texto { display: contents; }
+    .sobre-foto { grid-area: foto; }
+    .sobre-foto .moldura { border-width: 2px; box-shadow: 5px 5px 0 var(--creme-2); }
+    .sobre-texto .rotulo { grid-area: rot; align-self: end; margin-bottom: 6px; }
+    .sobre-texto h2 { grid-area: titulo; font-size: 1.4rem; }
+    .sobre-texto [data-sobre-paragrafos] { grid-area: texto; }
+    .sobre-texto .entregas { grid-area: ent; }
+
+    /* Destaques: 3 vídeos por linha */
+    .destaques-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .video-tag { font-size: .54rem; padding: 3px 6px; left: 6px; top: 6px; }
+    .play { width: 42px; height: 42px; }
+    .play svg { width: 15px; height: 15px; margin-left: 3px; }
+    .video-info { padding-top: 8px; }
+    .video-numero { font-size: 1.2rem; }
+    .video-rotulo { font-size: .56rem; letter-spacing: .06em; margin-top: 3px; }
+    .video-titulo { font-size: .74rem; line-height: 1.25; margin-top: 6px; }
+    .video-contexto { display: none; }
+
+    /* Trabalhos: filtros menores e 3 vídeos por linha */
+    .filtros-dica { font-size: .92rem; margin-bottom: 10px; }
+    .filtros { gap: 6px; margin-bottom: 18px; }
+    .filtro { padding: 8px 8px 8px 10px; font-size: .78rem; gap: 6px; }
+    .filtro .qtd { font-size: .66rem; min-width: 20px; padding: 3px 5px; }
+    .galeria { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mini-play { width: 36px; height: 36px; }
+    .mini-play svg { width: 13px; height: 13px; margin-left: 3px; }
+    .trabalho .legenda { padding-top: 6px; }
+    .trabalho .legenda small { font-size: .56rem; letter-spacing: .06em; }
+    .trabalho .legenda strong { font-size: .76rem; line-height: 1.25; }
+    .trabalho .legenda span:not(.sr-only) { display: none; }
+
+    /* Vídeo tocando: ocupa a linha inteira para assistir grande */
+    .em-destaque { grid-column: 1 / -1; }
+    .em-destaque .video-capa, .em-destaque .moldura { width: 100%; max-width: 360px; margin-inline: auto; }
+    .em-destaque .video-info, .em-destaque .legenda { text-align: center; }
+
+    /* Serviços em 2 colunas */
+    .servicos-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .servico { padding: 16px 14px; }
+    .servico h3 { font-size: .92rem; margin-top: 6px; }
+    .servico p { font-size: .8rem; line-height: 1.5; }
+
+    .subtitulo { margin: 32px 0 14px; }
     .resultados, .depoimentos { grid-template-columns: 1fr; }
     .formulario { box-shadow: 6px 6px 0 var(--floresta); }
   }
   @media (max-width: 560px) {
-    .servicos-grid { grid-template-columns: 1fr; }
     .entregas ul { grid-template-columns: 1fr; }
-    .capa-botoes .btn { flex: 1 1 100%; }
+    .capa-botoes .btn { flex: 1 1 0; padding: 14px 10px; font-size: .8rem; }
     .contador { padding-inline: 14px; }
-    .galeria { gap: 12px; }
-    .filtro { padding: 10px 10px 10px 12px; font-size: .84rem; gap: 8px; }
-    .mini-play { width: 46px; height: 46px; }
-    .trabalho .legenda strong { font-size: .92rem; }
+    .contador .contador-valor { font-size: 1.7rem; }
   }
 </style>
 </head>
@@ -541,6 +597,8 @@
             <label for="f-msg">Mensagem</label>
             <textarea id="f-msg" name="mensagem" required placeholder="Conte sobre a sua marca, o produto e o que você precisa."></textarea>
           </div>
+          <!-- Campo invisível que barra robôs de spam (pessoas não veem nem preenchem) -->
+          <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn btn-primario">Enviar mensagem</button>
           <p class="form-aviso" id="form-aviso" role="status" aria-live="polite"></p>
         </form>
@@ -936,8 +994,11 @@ $("[data-contato-diretos]").innerHTML = diretos.map((d, i) => `
     <span class="seta" aria-hidden="true">→</span>
   </a>`).join("");
 
-// Formulário: abre o e-mail já preenchido e mostra uma confirmação na tela
-$("#formulario").addEventListener("submit", e => {
+// Formulário: envia a mensagem direto para o seu e-mail, sem abrir nada para quem preenche.
+// Usa o serviço gratuito FormSubmit (formsubmit.co), que entrega no e-mail do campo "contato.email".
+// IMPORTANTE: na PRIMEIRA mensagem enviada pelo site publicado, o FormSubmit manda para esse e-mail
+// um pedido de ativação. Abra esse e-mail e clique em "Activate Form" uma única vez.
+$("#formulario").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target;
   const aviso = $("#form-aviso");
@@ -948,12 +1009,36 @@ $("#formulario").addEventListener("submit", e => {
     (!nome ? f.nome : (!email || !f.email.checkValidity()) ? f.email : f.mensagem).focus();
     return;
   }
-  const assunto = `Parceria UGC: contato de ${nome}`;
-  const corpo = `Nome: ${nome}\nE-mail: ${email}\n\n${msg}`;
-  window.location.href = `mailto:${ct.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
-  aviso.className = "form-aviso ok";
-  aviso.textContent = `Obrigado, ${nome}! Seu aplicativo de e-mail foi aberto com a mensagem pronta. É só clicar em enviar.`;
-  f.reset();
+  if (f._honey.value) return;                          // robô de spam: ignora
+  const botao = f.querySelector('button[type="submit"]');
+  const textoBotao = botao.textContent;
+  botao.disabled = true;
+  botao.textContent = "Enviando...";
+  aviso.className = "form-aviso";
+  aviso.textContent = "";
+  try {
+    const resposta = await fetch(`https://formsubmit.co/ajax/${ct.email}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        nome, email, mensagem: msg,
+        _subject: `Parceria UGC: contato de ${nome}`,
+        _template: "table",
+        _captcha: "false"
+      })
+    });
+    const dados = await resposta.json().catch(() => ({}));
+    if (!resposta.ok || String(dados.success) !== "true") throw new Error(dados.message || "falha no envio");
+    aviso.className = "form-aviso ok";
+    aviso.textContent = `Obrigado, ${nome}! Sua mensagem chegou para mim. Vou te responder pelo e-mail ${email}.`;
+    f.reset();
+  } catch (erro) {
+    aviso.className = "form-aviso erro";
+    aviso.textContent = `Não consegui enviar agora. Tente de novo em instantes ou me chame no WhatsApp ${ct.whatsapp}.`;
+  } finally {
+    botao.disabled = false;
+    botao.textContent = textoBotao;
+  }
 });
 
 // Rodapé
@@ -973,9 +1058,10 @@ function enderecoEmbed(link) {
 let tocandoAgora = null;
 function pararVideo() {
   if (!tocandoAgora) return;
-  const { quadro, original } = tocandoAgora;
+  const { quadro, original, item } = tocandoAgora;
   quadro.innerHTML = original;
   quadro.classList.remove("tocando");
+  item.classList.remove("em-destaque");
   quadro.style.aspectRatio = ""; quadro.style.height = "";
   tocandoAgora = null;
 }
@@ -990,13 +1076,16 @@ document.addEventListener("click", e => {
   pararVideo();
   const original = quadro.innerHTML;
   const titulo = card.querySelector(".video-titulo, .legenda strong");
+  const item = card.closest(".trabalho") || card;      // no celular, o vídeo tocando ocupa a linha inteira
+  item.classList.add("em-destaque");
   quadro.classList.add("tocando");
   if (embed.tipo === "instagram") {                    // o player do Instagram precisa de um pouco mais de altura
     quadro.style.aspectRatio = "auto";
     quadro.style.height = Math.round(quadro.offsetWidth * 16 / 9 + 140) + "px";
   }
   quadro.innerHTML = `<iframe src="${embed.src}" title="${titulo ? titulo.textContent : "Vídeo"}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;
-  tocandoAgora = { quadro, original };
+  tocandoAgora = { quadro, original, item };
+  if (window.innerWidth <= 860) item.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 // Ao trocar de filtro, o vídeo que estava tocando para
 document.addEventListener("click", e => { if (e.target.closest(".filtro")) pararVideo(); });
