@@ -772,7 +772,7 @@ const CONFIG = {
     { marca: "Brinox",            titulo: "Receita com utensílios Brinox",   youtube: "1NV4XL2YWfQ", nichos: ["Culinária"] },
     { marca: "Brinox",            titulo: "Cozinhando com Brinox",           youtube: "0Be9Y4axyGk", nichos: ["Culinária"] },
     { marca: "AllNutri",          titulo: "Lanche especial para os filhos",  youtube: "e0_ei6Qbof0", nichos: ["Culinária", "Paternidade"] },
-    { marca: "Coza",              titulo: "Pia organizada com a Coza",       youtube: "rsfdE79vnE8", nichos: ["Culinária"] },
+    { marca: "Coza",              titulo: "Pia organizada com a Coza",       youtube: "rsfdE79vnE8", nichos: ["Culinária", "Casa e organização"] },
     { marca: "Trisanti",          titulo: "Receita rápida com Trisanti",     youtube: "lGRKTdug7dU", nichos: ["Culinária"] },
     // Moda masculina
     { marca: "Emmer82",           titulo: "Camiseta marrom",                 youtube: "htefu5YsLLQ", nichos: ["Moda masculina"] },
@@ -813,7 +813,7 @@ const CONFIG = {
     { marca: "Tricologia Brasil", titulo: "Cápsulas para tratar a calvície", youtube: "QfHTywERasQ", nichos: ["Beleza e autocuidado", "Saúde e bem-estar"] },
     { marca: "Hurden",            titulo: "Sabonete Rainforest Breeze",      youtube: "nGeO3TjKH4M", nichos: ["Beleza e autocuidado"] },
     { marca: "Féruz",             titulo: "Kit de cuidados masculinos",      youtube: "KjmHwo6pR7Y", nichos: ["Beleza e autocuidado"] },
-    { marca: "Eles",              titulo: "Tratamento prescrito para você",  youtube: "m2YFCPoyIPU", nichos: ["Beleza e autocuidado"] },
+    { marca: "Eles",              titulo: "Tratamento prescrito para você",  youtube: "m2YFCPoyIPU", nichos: ["Beleza e autocuidado", "Saúde e bem-estar"] },
     { marca: "Niufiu",            titulo: "Tratamento feito para mim",       youtube: "oXdcMkf73ro", nichos: ["Beleza e autocuidado"] },
     { marca: "Tabs Perfumes",     titulo: "Perfume importado sem pagar caro", youtube: "WuInHcLKWOU", nichos: ["Beleza e autocuidado"] },
     // Automotivo
@@ -830,6 +830,54 @@ const CONFIG = {
     { marca: "Grupo de ofertas",  titulo: "Achadinhos de tênis",             youtube: "1k6SYnuzwk8", nichos: ["Achadinhos"] },
     { marca: "Grupo de ofertas",  titulo: "Economizei R$ 136",               youtube: "EXNZ2BGdXVE", nichos: ["Achadinhos"] }
   ],
+
+  // EDITE AQUI: os vídeos que aparecem PRIMEIRO quando a pessoa clica em cada nicho (os melhores).
+  // Use o código do YouTube do vídeo, na ordem desejada. Os outros vídeos do nicho vêm em seguida.
+  // Nichos que não estiverem aqui mostram os vídeos na ordem normal da lista.
+  ordemPorNicho: {
+    "Esporte e wellness": [
+      "K5PJ2k66Vew",  // Roupa de treino que funciona
+      "KFTaxjk8PW0",  // Espaço de treino em casa
+      "OAe2X5mxplQ",  // Montando o equipamento em casa
+      "dGPypfjNCBM",  // Aula de natação com professor
+      "InZgW7FX4x0",  // Cueca para o dia a dia e treino
+      "6zc-LsDemq8",  // Suplementação na rotina
+      "1e2y9DR7YrY",  // Pré-treino para os dias pesados
+      "BEfsWlU4TvE"   // Cogumelo Reishi
+    ],
+    "Moda masculina": [
+      "Ug7lx7qVX6g",  // Conforto térmico no dia a dia
+      "iLZZp6H5Q8w",  // Parei de comprar camiseta barata
+      "2CbMpQAokSg",  // Calça que não perde a forma
+      "jO0GVHB_RAc"   // Coturno vegano
+    ],
+    "Culinária": [
+      "XJ1BWWTj4yY",  // Receita de frango
+      "0Be9Y4axyGk",  // Cozinhando com Brinox
+      "tFp2kcK6eMs",  // Receita com Rap10 Fibras
+      "lGRKTdug7dU"   // Receita rápida com Trisanti
+    ],
+    "Tecnologia": [
+      "cOKOqx5R6gw",  // OLX
+      "yyYT7LMGm1g",  // Inteligência artificial no dia a dia
+      "TsanEo1r19Q",  // Shell Box
+      "S2awxIv7WKI",  // Ademicon
+      "XbahFWd88eo",  // Seguro do carro pelo app
+      "eMiGv-3sY6M"   // As contas do casal no mesmo app
+    ],
+    "Finanças": [
+      "S2awxIv7WKI",  // Consórcio para tirar o sonho do papel
+      "eMiGv-3sY6M",  // As contas do casal no mesmo app
+      "OYSeTyTFHkI",  // Boletos parcelados em até 12x
+      "gEiRrIFmOvg"   // Super App do Inter
+    ],
+    "Beleza e autocuidado": [
+      "oXdcMkf73ro",  // Tratamento feito para mim
+      "yVqvGkH5x94",  // Tratamento para calvície
+      "nGeO3TjKH4M",  // Sabonete Rainforest Breeze
+      "KjmHwo6pR7Y"   // Kit de cuidados masculinos
+    ]
+  },
 
   // EDITE AQUI: seus serviços
   servicosTitulo: "Como eu te <em>ajudo</em> a vender mais",
@@ -973,7 +1021,7 @@ filtros.innerHTML = ["Todos", ...C.nichos].filter(n => contagem(n) > 0).map((n, 
   `<button type="button" class="filtro" data-nicho="${n}" aria-pressed="${i === 0}">${n}<span class="qtd" aria-hidden="true">${contagem(n)}</span></button>`).join("");
 const galeria = $("[data-galeria]");
 galeria.innerHTML = C.trabalhos.map((t, i) => `
-  <li class="trabalho revelar" data-nichos="${t.nichos.join("|")}" style="--atraso:${(i % 4) * .08}s">
+  <li class="trabalho revelar" data-nichos="${t.nichos.join("|")}" data-id="${t.youtube}" data-pos="${i}" style="--atraso:${(i % 4) * .08}s">
     <a href="https://youtube.com/shorts/${t.youtube}" data-video="https://youtube.com/shorts/${t.youtube}">
       <div class="moldura">
         <img class="midia" src="${t.capa || `https://i.ytimg.com/vi/${t.youtube}/oar2.jpg`}" alt="Capa do vídeo ${t.titulo}, para ${t.marca}" loading="lazy">
@@ -991,6 +1039,10 @@ filtros.addEventListener("click", e => {
   const botao = e.target.closest(".filtro");
   if (!botao) return;
   const nicho = botao.dataset.nicho;
+  // Coloca primeiro os melhores vídeos do nicho (ordemPorNicho); os outros seguem na ordem da lista
+  const destaque = (C.ordemPorNicho && C.ordemPorNicho[nicho]) || [];
+  const peso = item => { const k = destaque.indexOf(item.dataset.id); return k >= 0 ? k : 1000 + Number(item.dataset.pos); };
+  [...galeria.querySelectorAll(".trabalho")].sort((a, b) => peso(a) - peso(b)).forEach(item => galeria.appendChild(item));
   filtros.querySelectorAll(".filtro").forEach(b => b.setAttribute("aria-pressed", b === botao));
   galeria.querySelectorAll(".trabalho").forEach(item => {
     const mostrar = nicho === "Todos" || item.dataset.nichos.split("|").includes(nicho);
